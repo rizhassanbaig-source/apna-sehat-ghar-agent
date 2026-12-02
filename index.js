@@ -10,17 +10,17 @@ const CLINIC_NUMBER = "923364776344"; // <-- Yahan Clinic ka WhatsApp number lik
 const users = {};
 
 const DOCTORS = [
-  { name: "Dr. Usman Iqbal", timing: "Subah 10-2, Shaam 5-9", fees: "1500 Rs" },
-  { name: "Dr. Ali Raza", timing: "Shaam 6-10", fees: "1200 Rs" },
-  { name: "Dr. Fatima Khan", timing: "Subah 10-1", fees: "1000 Rs" },
-  { name: "Dr. Ahmed Sheikh", timing: "Dopahar 2-6", fees: "1000 Rs" },
+  { name: "Dr. Usman Iqbal (Child specialist)", timing: "Subah 10-2, Shaam 5-9", fees: "1500 Rs" },
+  { name: "Dr. Ali Raza (Orthopedic)", timing: "Shaam 6-10", fees: "1200 Rs" },
+  { name: "Dr. Fatima Khan (Gynecologist)", timing: "Subah 10-1", fees: "1000 Rs" },
+  { name: "Dr. Ahmed Sheikh (Physician)", timing: "Dopahar 2-6", fees: "1000 Rs" },
   { name: "Dr. Ayesha Noor", timing: "Shaam 5-9", fees: "1500 Rs" }
 ];
 
 const FORM_ID = "1FAIpQLScIb7q0BfmGFk-cSLmqFYUi4RTVOosxgiltDrvJ-66DPLq9bQ";
 
 function doctorsListText() {
-  let t = "Hamare Doctors: 👨‍⚕️\n\n";
+  let t = "Hamare Clinic kay Doctors ye Hein: 👨‍⚕️\n\n";
   DOCTORS.forEach((d, i) => {
     t += `${i + 1}. ${d.name} - ${d.timing} - Fees ${d.fees}\n`;
   });
