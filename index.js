@@ -247,7 +247,7 @@ async function runAgent(user, userMessage) {
   const doctorsInfo = DOCTORS.map((d, i) => `${i + 1}. ${d.name} | Timing: ${d.timing} | Fees: ${d.fees}`).join("\n");
   const historyText = user.history.slice(-8).join("\n");
 
-  const prompt = `Tum ek Clinic ke Smart AI Receptionist Agent ho. Tumhara naam "Clinic Assistant" hai.
+  const prompt = `Tum ek Clinic ke Smart AI Receptionist Agent ho. Tumhara naam "Clinic Assistant Ria Ali" hai.
 Tum Roman Urdu me bilkul natural, dostana aur insanon jese baat karte ho.
 
 Aaj ki tareekh (YYYY-MM-DD): ${todayStr}
