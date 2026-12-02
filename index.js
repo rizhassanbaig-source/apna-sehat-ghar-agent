@@ -358,7 +358,7 @@ function handleInstantBackup(user, text) {
     user.step = "idle";
     return {
       type: "none",
-      reply: `Wa Alaikum Assalam! 😊 Main Clinic Assistant hoon.\n\n${doctorsListText()}\nAppointment book karni ho to apna naam ya doctor ka naam bata dein.`
+      reply: `Wa Alaikum Assalam! 😊 Main Clinic Assistant Ria Ali hoon.\n\n${doctorsListText()}\nAppointment book karni ho to apna naam ya doctor ka naam bata dein.`
     };
   }
 
@@ -367,12 +367,12 @@ function handleInstantBackup(user, text) {
     if (!parsedName) {
       return {
         type: "none",
-        reply: "Meherbani kar ke apna sirf naam bata dein (jese: Ali Ahmed), taake main aapki appointment aage barha sakoon. 😊"
+        reply: "Meherbani kar ke apna sirf naam bata dein (jese: Ali Ahmed), taake main aapki appointment Book ker sakoon. 😊"
       };
     }
     user.name = parsedName;
     user.step = "ask_day";
-    return { type: "none", reply: `Shukriya ${user.name}! 😊 Kis date ko aana hai? (Jese: Aaj, Kal, 26, ya 28 November)` };
+    return { type: "none", reply: `Shukriya ${user.name}! 😊 Kis date ko aana hai? (Jese: Aaj, Kal)` };
   }
 
   if (user.step === "ask_day") {
