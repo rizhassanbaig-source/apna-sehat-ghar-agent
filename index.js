@@ -10,11 +10,11 @@ const CLINIC_NUMBER = "923364776344"; // <-- Yahan Clinic ka WhatsApp number lik
 const users = {};
 
 const DOCTORS = [
-  { name: "Dr. Usman Iqbal", timing: "Subah 10-2, Shaam 5-9", fees: "500 Rs" },
-  { name: "Dr. Ali Raza", timing: "Shaam 6-10", fees: "500 Rs" },
-  { name: "Dr. Fatima Khan", timing: "Subah 10-1", fees: "400 Rs" },
-  { name: "Dr. Ahmed Sheikh", timing: "Dopahar 2-6", fees: "500 Rs" },
-  { name: "Dr. Ayesha Noor", timing: "Shaam 5-9", fees: "400 Rs" }
+  { name: "Dr. Usman Iqbal", timing: "Subah 10-2, Shaam 5-9", fees: "1500 Rs" },
+  { name: "Dr. Ali Raza", timing: "Shaam 6-10", fees: "1200 Rs" },
+  { name: "Dr. Fatima Khan", timing: "Subah 10-1", fees: "1000 Rs" },
+  { name: "Dr. Ahmed Sheikh", timing: "Dopahar 2-6", fees: "1000 Rs" },
+  { name: "Dr. Ayesha Noor", timing: "Shaam 5-9", fees: "1500 Rs" }
 ];
 
 const FORM_ID = "1FAIpQLScIb7q0BfmGFk-cSLmqFYUi4RTVOosxgiltDrvJ-66DPLq9bQ";
@@ -414,7 +414,7 @@ function handleInstantBackup(user, text) {
   user.step = "ask_name";
   return {
     type: "none",
-    reply: `Assalam-o-Alaikum! Main Clinic Assistant hoon. 😊\n\n${doctorsListText()}\nAppointment book karne ke liye apna naam bata dein?`
+    reply: `Assalam-o-Alaikum! Main Clinic Assistant Ria Ali hoon. 😊\n\n${doctorsListText()}\nAppointment book karne ke liye apna naam bata dein?`
   };
 }
 
@@ -454,7 +454,7 @@ module.exports = async (req, res) => {
         if (backup.type === "book") {
           const doc = user.doctor || DOCTORS[0];
           user.lastBooked = { name: user.name || from, day: user.day || "Aaj", time: user.time || "6 baje", problem: user.problem || "Checkup", doctor: doc };
-          reply = `✅ *Appointment Book Ho Gayi!*\n\n👤 *Naam:* ${user.lastBooked.name}\n📅 *Date:* ${user.lastBooked.day}\n⏰ *Time:* ${user.lastBooked.time}\n🤒 *Takleef:* ${user.lastBooked.problem}\n👨‍⚕️ *Doctor:* ${doc.name}\n💰 *Fees:* ${doc.fees}\n\nShukriya! Allah Shifa de. 🤲`;
+          reply = `✅ *Appointment Book Ho Gayi!*\n\n👤 *Naam:* ${user.lastBooked.name}\n📅 *Date:* ${user.lastBooked.day}\n⏰ *Time:* ${user.lastBooked.time}\n🤒 *Takleef:* ${user.lastBooked.problem}\n👨‍⚕️ *Doctor:* ${doc.name}\n💰 *Fees:* ${doc.fees}\n\nShukriya! Allah ao ko sehat de. 🤲`;
           staffAlert = `🔔 *NAYI APPOINTMENT!* 🔔\n\n👤 *Patient:* ${user.lastBooked.name}\n📱 *Number:* ${from}\n📅 *Date:* ${user.lastBooked.day}\n⏰ *Time:* ${user.lastBooked.time}\n🤒 *Takleef:* ${user.lastBooked.problem}\n👨‍⚕️ *Doctor:* ${doc.name}`;
           await saveToSheet(user.lastBooked, from);
           user.name = ""; user.day = ""; user.time = ""; user.problem = ""; user.doctor = null; user.step = "idle";
