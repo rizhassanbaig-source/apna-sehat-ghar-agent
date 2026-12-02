@@ -332,7 +332,7 @@ function handleInstantBackup(user, text) {
     user.name = ""; user.day = ""; user.time = ""; user.problem = ""; user.doctor = null; user.step = "idle";
     return {
       type: "none",
-      reply: `Assalam-o-Alaikum! Main Clinic Assistant hoon. 😊\n\n${doctorsListText()}\nAppointment book karne ke liye doctor ka naam ya 'Appointment' likhein.`
+      reply: `Assalam-o-Alaikum! Main Clinic Assistant Ria Ali hoon. 😊\n\n${doctorsListText()}\nap ko kis Doctor se Appointment Book kerni hey.`
     };
   }
 
